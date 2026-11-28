@@ -212,7 +212,7 @@ float: right;
   width: 30px; padding: 10px 0 4px 2px;  
 }
 .vx_wrap .crm_note_img img{
-    width: 100%; height: 100%;
+    width: 56px; height: 56px;
 }
 .vx_wrap .crm_note_img {
  float: left;
@@ -629,7 +629,7 @@ $value=is_array($value) ? implode(', ',$value) : $value;
   <a href="<?php echo esc_url($value) ?>" target="_blank"><?php echo esc_html($value) ?></a>
   <?php    
   }else{
-   echo is_array($value) ? wp_kses_post(implode(', ',$value)) : wp_kses_post($value);   
+   echo is_array($value) ? esc_html(implode(', ',$value)) : esc_html($value);   
   }
  
  ?>
