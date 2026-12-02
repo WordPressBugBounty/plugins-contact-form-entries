@@ -227,7 +227,7 @@ $main_fields=array('vxurl','vxscreen','vxbrowser','vxcreated','vxupdated');
      $status=vxcf_form::post('status',$req); 
      if(!empty($form_id)){
          if(is_array($form_id)){
-  $form_id_q=' l.form_id in ("'.implode('","',$form_id).'")';      
+  $form_id_q=' l.form_id in ("'.implode('","',array_map('esc_sql',$form_id)).'")';      
     }else{
       $form_id_q=" l.form_id ='".esc_sql($form_id)."'";
     }
@@ -331,11 +331,14 @@ $sql="SELECT  $sql_fields from $leads_table l ".vxcf_form::$sql_join;
      }else{
  if(!empty($_GET['orderby'])){
      $order_by='d.value';
-     if(in_array($_GET['orderby'],$main_fields) ){
-     $order_by='l.'.ltrim(vxcf_form::post('orderby'),'vx');     
+     $orderby_q=vxcf_form::post('orderby');
+     $orderby_q=sanitize_sql_orderby($orderby_q);
+     if(in_array($orderby_q,$main_fields,true) ){
+       $orderby_q=array_search($orderby_q,$main_fields);  
+     $order_by='l.'.ltrim($orderby_q,'vx');     
      }else{
  $sql.=" left join $detail d on (l.id = d.lead_id)";   
- $search.=!empty(vxcf_form::$sql_field_name) ? vxcf_form::$sql_field_name : ' and d.name="'.esc_sql(vxcf_form::post('orderby')).'" ';     
+ $search.=!empty(vxcf_form::$sql_field_name) ? vxcf_form::$sql_field_name : ' and d.name="'.esc_sql($orderby_q).'" ';     
      }
  }  }
 //$per_page=2; implode(', ',$fields_sql)
