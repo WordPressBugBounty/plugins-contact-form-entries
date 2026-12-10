@@ -423,7 +423,7 @@ color: #666;
   </div>
   <div class="vx_group">
   <div class="vx_entry_table">
-<?php 
+<?php  
   $emails=array(); $date_field=''; 
   if(is_array($detail) && is_array($fields)){
       foreach($detail as $k=>$v){
@@ -554,7 +554,7 @@ foreach($files_arr as $k=>$val){
 $value.=$file_value=vxcf_form::file_link($val);
     ?>
 <div class="vx_file_single">
-<?php echo esc_url($file_value); ?>  
+<?php echo $file_value; ?>  
   <div>
   <input type="hidden" name="files_<?php echo esc_html($f_name.'['.str_replace(array("[" , "]"),'',$k).']') ?>" value="<?php echo esc_html($val) ?>" />
   <input type="file" id="vx_<?php echo esc_html($field['name']); ?>" <?php echo esc_html($req) ?> class="vx_input" name="<?php echo esc_html($f_name).'[]' ?>" autocomplete="off">
@@ -628,8 +628,10 @@ $value=is_array($value) ? implode(', ',$value) : $value;
   ?>
   <a href="<?php echo esc_url($value) ?>" target="_blank"><?php echo esc_html($value) ?></a>
   <?php    
+  }else if($type == 'file'){ 
+      echo $value;
   }else{
-   echo is_array($value) ? esc_html(implode(', ',$value)) : esc_html($value);   
+   echo is_array($value) ? esc_html(implode(', ',$value)) : $value;   
   }
  
  ?>

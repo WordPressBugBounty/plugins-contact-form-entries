@@ -2,7 +2,7 @@
 /**
 * Plugin Name: Contact Form Entries
 * Description: Save form submissions to the database from <a href="https://wordpress.org/plugins/contact-form-7/">Contact Form 7</a>, <a href="https://wordpress.org/plugins/ninja-forms/">Ninja Forms</a>, <a href="https://elementor.com/widgets/form-widget/">Elementor Forms</a> and <a href="https://wordpress.org/plugins/wpforms-lite/">WP Forms</a>.
-* Version: 1.5.8
+* Version: 1.6.0
 * Requires at least: 3.8
 * Author URI: https://www.crmperks.com
 * Plugin URI: https://www.crmperks.com/plugins/contact-form-plugins/crm-perks-forms/
@@ -25,7 +25,7 @@ class vxcf_form {
   public static $type = "vxcf_form";
   public static $path = ''; 
 
-  public static  $version = '1.5.8';
+  public static  $version = '1.6.0';
   public static $upload_folder = 'crm_perks_uploads';
   public static $db_version='';  
   public static $base_url='';  
@@ -617,12 +617,9 @@ $this->create_entry($lead,$form_arr,'wp','',$track);
 //var_dump($fields); die();
 }
 public function create_entry_el( $record){
- /*   ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);*/
 
    // $data=$record->get_formatted_data();
-    $form_id_p=(int)$this->post('form_id');
+    $form_id_p=$this->post('form_id'); //form_id=71cf75c , it is not int
     $post_id_p=(int)$this->post('post_id');
     
    // $d=$record->get_form_settings( 'form_fields' ); //form_name
@@ -711,7 +708,7 @@ $uploaded_files=$this->copy_files($uploaded_files);
 $form_title=$form->title();
 $tags=vxcf_form::get_form_fields('cf_'.$form_id); 
 $post_data=$submission->get_posted_data();
-//var_dump($post_data); die();
+//var_dump($post_data,$uploaded_files); die();
  $lead=array(); 
 if(is_array($post_data)){
   foreach($post_data as $k=>$val){
@@ -1384,8 +1381,8 @@ $folder=$upload['folder'];
                   if(strpos($file,$base_url) === 0){
                   $file=str_replace($base_url,trim(ABSPATH,'/'),$file);     
                   }
-                    $file=realpath($file);
-                      if(strpos($file,$folder) === false){
+                    $file=realpath($file); 
+                      if(strpos(str_replace('\\','/',$file),str_replace('\\','/',$upload['basedir'])) === false){
                       continue;    
                       } 
                   $file_sep='/';

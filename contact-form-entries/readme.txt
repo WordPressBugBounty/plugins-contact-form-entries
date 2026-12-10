@@ -2,9 +2,9 @@
 Contributors: crmperks, sbazzi
 Tags: contact form 7, contact form 7 database, Elementor forms database, contact form entries, wpforms database
 Requires at least: 3.8
-Tested up to: 7.1
-Stable tag: 1.5.8
-Version: 1.5.8
+Tested up to: 7.2
+Stable tag: 1.6.0
+Version: 1.6.0
 Requires PHP: 5.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -167,6 +167,12 @@ Contact form 7 entries plugin allows you to save contact form 7 entries to local
 
 
 == Changelog ==
+
+= 1.6.0 =
+* fixed "elementor form entries" issue.
+
+= 1.5.9 =
+* fixed "empty files" issue.
 
 = 1.5.8 =
 * fixed "SQL Injection" Vulnerability.
