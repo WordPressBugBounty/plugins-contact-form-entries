@@ -631,7 +631,7 @@ $value=is_array($value) ? implode(', ',$value) : $value;
   }else if($type == 'file'){ 
       echo $value;
   }else{
-   echo is_array($value) ? esc_html(implode(', ',$value)) : $value;   
+   echo is_array($value) ? esc_html(implode(', ',$value)) : esc_html($value);   
   }
  
  ?>
